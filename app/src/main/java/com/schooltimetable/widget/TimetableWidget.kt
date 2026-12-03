@@ -1,21 +1,22 @@
 package com.schooltimetable.widget
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.LocalSize
-import androidx.glance.action.actionStartActivity
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
+import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
-import androidx.glance.clickable
-import androidx.glance.appwidget.cornerRadius
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
-import androidx.glance.layout.defaultWeight
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
@@ -24,11 +25,6 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
-import androidx.glance.unit.DpSize
-import androidx.glance.unit.dp
-import androidx.glance.unit.sp
-import androidx.compose.ui.graphics.Color
-import com.schooltimetable.MainActivity
 import com.schooltimetable.data.Timetable
 import java.time.LocalDate
 import java.time.LocalTime
@@ -49,14 +45,15 @@ class TimetableWidget : GlanceAppWidget() {
         val activeIndex = lessons.indexOfFirst { now >= it.start && now < it.end }
 
         Column(
-            modifier = GlanceModifier.fillMaxSize().background(Color(0xFF111A17))
-                .cornerRadius(20.dp).clickable(actionStartActivity<MainActivity>()).padding(12.dp),
+            modifier = GlanceModifier.fillMaxSize()
+                .background(Color(0xFF111A17))
+                .cornerRadius(20.dp)
+                .padding(12.dp),
             verticalAlignment = Alignment.Vertical.Top,
             horizontalAlignment = Alignment.Horizontal.Start
         ) {
             Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.Vertical.CenterVertically) {
                 Text("РАСПИСАНИЕ", style = TextStyle(color = ColorProvider(Color(0xFF91A49A)), fontSize = 10.sp, fontWeight = FontWeight.Bold))
-                Spacer(GlanceModifier.defaultWeight())
                 Text(Timetable.dayName(today.dayOfWeek).uppercase(), style = TextStyle(color = ColorProvider(Color(0xFF34D17B)), fontSize = 10.sp, fontWeight = FontWeight.Bold))
             }
             Spacer(GlanceModifier.height(6.dp))
@@ -82,8 +79,7 @@ class TimetableWidget : GlanceAppWidget() {
                         verticalAlignment = Alignment.Vertical.CenterVertically
                     ) {
                         Text("${index + 1}", style = TextStyle(color = ColorProvider(if (selected) Color(0xFF34D17B) else Color(0xFF7E9186)), fontSize = 10.sp, fontWeight = FontWeight.Bold))
-                        Spacer(GlanceModifier.height(1.dp))
-                        Text(lesson.subject, modifier = GlanceModifier.defaultWeight(), style = TextStyle(color = ColorProvider(Color(0xFFEAF2ED)), fontSize = 10.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal), maxLines = 1)
+                        Text(lesson.subject, style = TextStyle(color = ColorProvider(Color(0xFFEAF2ED)), fontSize = 10.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal), maxLines = 1)
                         Text(lesson.start.toString(), style = TextStyle(color = ColorProvider(Color(0xFF9BAC9F)), fontSize = 9.sp))
                     }
                 }
